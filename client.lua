@@ -37,7 +37,11 @@ CreateThread(function()
             local profile = getProfile(weapon)
             local damageMultiplier = getDistanceDamageMultiplier(profile)
 
-            SetWeaponRecoilShakeAmplitude(weapon, profile.recoil)
+            local recoil = profile.recoil
+            if GetResourceState('pvp-fitness') == 'started' then
+                recoil = recoil * (exports['pvp-fitness']:GetRecoilMultiplier() or 1.0)
+            end
+            SetWeaponRecoilShakeAmplitude(weapon, recoil)
             SetWeaponDamageModifierThisFrame(weapon, damageMultiplier)
 
             if IsPlayerFreeAiming(cache.playerId) then
