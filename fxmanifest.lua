@@ -2,6 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 
 name 'pvp-weapon-balance'
+author 'openlewa'
 description 'Weapon balance profile for PvP'
 version '1.0.0'
 
